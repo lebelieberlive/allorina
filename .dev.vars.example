@@ -1,0 +1,3 @@
+# Kopieren nach .dev.vars. Nur für den lokalen Betrieb, wird nie veröffentlicht.
+OPEN_SETUP=1
+EU=0

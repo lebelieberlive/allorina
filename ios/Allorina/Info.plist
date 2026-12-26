@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+	<key>WKAppBoundDomains</key><array><string>allorina.example.workers.dev</string></array>
+	<key>ITSAppUsesNonExemptEncryption</key><false/>
+	<key>NSCameraUsageDescription</key><string>Damit du ein Foto zu einem Eintrag aufnehmen kannst, zum Beispiel vom richtigen Produkt.</string>
+	<key>CFBundleURLTypes</key><array><dict><key>CFBundleURLName</key><string>allorina</string><key>CFBundleURLSchemes</key><array><string>allorina</string></array></dict></array>
+	<key>UILaunchScreen</key><dict><key>UIColorName</key><string>Start</string></dict>
+</dict></plist>

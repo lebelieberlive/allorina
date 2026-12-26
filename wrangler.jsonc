@@ -1,0 +1,21 @@
+{
+  "name": "allorina",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-09-01",
+  "workers_dev": true,
+  "preview_urls": false, // keine zusätzlichen öffentlichen Adressen
+  "observability": { "enabled": true, "logs": { "invocation_logs": false } }, // nur eigene Fehlermeldungen, keine Zugriffe
+  // EU: Datenbank in der EU, nie ändern. FAMILIES: "1" lässt jeden eine neue Familie gründen (für den App Store nötig).
+  // APNS_TOPIC: Kennung der iPhone-App. Dazu gehören die Geheimnisse APNS_KEY, APNS_KEY_ID und APNS_TEAM_ID.
+  "vars": { "EU": "1", "FAMILIES": "0", "APNS_TOPIC": "com.example.allorina" },
+  "assets": { "directory": "./public", "run_worker_first": ["/api/*"] },
+  "durable_objects": { "bindings": [{ "name": "FAMILY", "class_name": "Family" }] },
+  // Sicherung jede Nacht um 1 Uhr UTC, Speicher in der EU. Gelöscht wird dort nach 30 Tagen (Regel am Speicher, siehe README).
+  "triggers": { "crons": ["0 1 * * *"] },
+  "r2_buckets": [{ "binding": "SICHERUNG", "bucket_name": "allorina-sicherung", "jurisdiction": "eu" }],
+  "ratelimits": [
+    { "name": "TUER", "namespace_id": "7001", "simple": { "limit": 20, "period": 60 } },
+    { "name": "ALLES", "namespace_id": "7002", "simple": { "limit": 400, "period": 60 } }
+  ],
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Family"] }]
+}

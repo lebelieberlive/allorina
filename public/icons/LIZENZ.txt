@@ -1,0 +1,3 @@
+Die Hand im App-Symbol stammt aus Noto Emoji (emoji_u1f90c), Copyright Google LLC.
+Hintergrund und Größe wurden angepasst.
+Quelle und Lizenzen (Apache License 2.0, SIL Open Font License 1.1): https://github.com/googlefonts/noto-emoji
